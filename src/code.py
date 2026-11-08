@@ -28,8 +28,14 @@ def send_keys(button_number):
         pass
 
 
-activator_pins = [board.GP21, board.GP20, board.GP19]
-receiver_pins = [board.GP6, board.GP7, board.GP8, board.GP9]
+# The pad is physically mounted rotated 180 degrees relative to the wiring, so
+# both pin lists are reversed to keep physical top-left = button 0 = F13 (OBS
+# "Front"), matching key_mapping.py. Verified with tools/padwatch.py: with the
+# original order, pressing physical top-left reported F24 and bottom-right F13
+# (a clean 11-i reversal, i.e. a 180 deg rotation). Reversing both lists undoes
+# it. Electrically top-left is GP19 x GP9, bottom-right is GP21 x GP6.
+activator_pins = [board.GP19, board.GP20, board.GP21]
+receiver_pins = [board.GP9, board.GP8, board.GP7, board.GP6]
 
 receivers = []
 for pin in receiver_pins:
